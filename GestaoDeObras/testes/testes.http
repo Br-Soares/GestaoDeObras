@@ -1,0 +1,218 @@
+### ============================================================
+###  TESTES — API GESTÃO DE OBRAS
+###  Usa a extensão "REST Client" no VS Code
+###  ou copia os comandos curl em baixo
+### ============================================================
+
+### ── CLIENTES ────────────────────────────────────────────────
+
+### 1. Listar todos os clientes
+GET http://localhost:3000/api/clientes
+
+### 2. Criar cliente
+POST http://localhost:3000/api/clientes
+Content-Type: application/json
+
+{
+  "nome": "João Silva Lda.",
+  "nif": "123456789",
+  "morada": "Rua das Flores 10, 1000-001 Lisboa",
+  "telefone": "912345678",
+  "email": "joao@email.com"
+}
+
+### 3. Buscar cliente por ID
+GET http://localhost:3000/api/clientes/1
+
+### 4. Atualizar cliente
+PUT http://localhost:3000/api/clientes/1
+Content-Type: application/json
+
+{
+  "nome": "João Silva Lda.",
+  "morada": "Av. da Liberdade 50, Lisboa",
+  "telefone": "912345678",
+  "email": "joao.novo@email.com"
+}
+
+### 5. Inativar cliente
+PATCH http://localhost:3000/api/clientes/1/inativar
+
+
+### ── ORÇAMENTOS ──────────────────────────────────────────────
+
+### 6. Listar orçamentos
+GET http://localhost:3000/api/orcamentos
+
+### 7. Listar orçamentos pendentes
+GET http://localhost:3000/api/orcamentos?estado=Pendente
+
+### 8. Criar orçamento
+POST http://localhost:3000/api/orcamentos
+Content-Type: application/json
+
+{
+  "cliente_id": 1,
+  "criado_por": 1,
+  "descricao_tecnica": "Remodelação completa de cozinha e casa de banho",
+  "horas_previstas": 80,
+  "duracao_estimada_dias": 10,
+  "data_validade": "2026-12-31",
+  "materiais": [
+    { "material_id": 1, "quantidade": 20, "preco_unitario": 8.50 },
+    { "material_id": 2, "quantidade": 5,  "preco_unitario": 45.00 }
+  ]
+}
+
+### 9. Ver detalhe de orçamento
+GET http://localhost:3000/api/orcamentos/1
+
+### 10. Aprovar orçamento
+PATCH http://localhost:3000/api/orcamentos/1/estado
+Content-Type: application/json
+
+{
+  "estado": "Aprovado",
+  "forma_confirmacao": "email",
+  "registado_por": 1
+}
+
+### 11. Recusar orçamento
+PATCH http://localhost:3000/api/orcamentos/1/estado
+Content-Type: application/json
+
+{
+  "estado": "Recusado"
+}
+
+
+### ── OBRAS ────────────────────────────────────────────────────
+
+### 12. Abrir obra (requer orçamento Aprovado)
+POST http://localhost:3000/api/obras
+Content-Type: application/json
+
+{
+  "orcamento_id": 1,
+  "encarregado_id": 1,
+  "data_inicio_prevista": "2026-07-01",
+  "data_fim_prevista": "2026-07-15"
+}
+
+### 13. Listar obras em curso
+GET http://localhost:3000/api/obras?estado=Em%20Curso
+
+### 14. Ver detalhe de obra (equipa, fases, ocorrências)
+GET http://localhost:3000/api/obras/1
+
+### 15. Registar horas de trabalho diário
+POST http://localhost:3000/api/obras/1/registos-diarios
+Content-Type: application/json
+
+{
+  "empregado_id": 1,
+  "data_registo": "2026-07-01",
+  "horas_gastas": 8
+}
+
+### 16. Registar ocorrência / diário de obra
+POST http://localhost:3000/api/obras/1/ocorrencias
+Content-Type: application/json
+
+{
+  "data_ocorrencia": "2026-07-02",
+  "tipo": "meteorologica",
+  "descricao": "Chuva intensa impediu trabalho no exterior durante a manhã."
+}
+
+### 17. Ver progresso da obra (% horas, % custo)
+GET http://localhost:3000/api/obras/1/progresso
+
+### 18. Concluir obra
+PATCH http://localhost:3000/api/obras/1/concluir
+
+
+### ── MATERIAIS E STOCK ────────────────────────────────────────
+
+### 19. Listar todos os materiais
+GET http://localhost:3000/api/materiais
+
+### 20. Ver alertas de stock mínimo
+GET http://localhost:3000/api/materiais/alertas
+
+### 21. Criar material
+POST http://localhost:3000/api/materiais
+Content-Type: application/json
+
+{
+  "codigo": "CIM-001",
+  "descricao": "Cimento Portland 50kg",
+  "unidade": "un",
+  "stock_atual": 5,
+  "stock_minimo": 20
+}
+
+### 22. Registar saída de material de uma obra
+POST http://localhost:3000/api/obras/1/movimentos
+Content-Type: application/json
+
+{
+  "material_id": 1,
+  "tipo": "saida",
+  "quantidade": 3,
+  "observacoes": "Utilizado na fase de fundações"
+}
+
+### 23. Registar devolução de material
+POST http://localhost:3000/api/obras/1/movimentos
+Content-Type: application/json
+
+{
+  "material_id": 1,
+  "tipo": "devolucao",
+  "quantidade": 1,
+  "observacoes": "Material em excesso devolvido ao armazém"
+}
+
+### 24. Ver histórico de movimentos de uma obra
+GET http://localhost:3000/api/obras/1/movimentos
+
+
+### ── FATURAS ──────────────────────────────────────────────────
+
+### 25. Listar todas as faturas
+GET http://localhost:3000/api/faturas
+
+### 26. Ver faturas em atraso
+GET http://localhost:3000/api/faturas/atraso
+
+### 27. Emitir fatura (obra tem de estar Concluída)
+POST http://localhost:3000/api/faturas
+Content-Type: application/json
+
+{
+  "obra_id": 1,
+  "tipo_valor": "custo_real",
+  "data_vencimento": "2026-08-15",
+  "emitida_por": 1
+}
+
+### 28. Registar pagamento de fatura
+POST http://localhost:3000/api/faturas/1/pagamentos
+Content-Type: application/json
+
+{
+  "valor_pago": 500.00,
+  "metodo": "transferencia",
+  "observacoes": "Pagamento parcial referente a julho"
+}
+
+### 29. Registar pagamento total da fatura
+POST http://localhost:3000/api/faturas/1/pagamentos
+Content-Type: application/json
+
+{
+  "valor_pago": 1200.00,
+  "metodo": "mbway"
+}
+

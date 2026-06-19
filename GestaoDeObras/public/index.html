@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GestãoObras</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar" id="sidebar">
+    <div class="brand">
+      <div class="brand-logo">GO</div>
+      <span class="brand-name">GestãoObras</span>
+    </div>
+    <nav class="nav">
+      <span class="nav-label">Principal</span>
+      <a class="nav-item active" data-page="dashboard">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+        Dashboard
+      </a>
+      <span class="nav-label" style="margin-top:12px">Gestão</span>
+      <a class="nav-item" data-page="clientes">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="9" cy="7" r="4"/><path d="M2 21v-2a4 4 0 0 1 4-4h6a4 4 0 0 1 4 4v2"/><path d="M19 8l2 2 4-4" stroke-width="2"/></svg>
+        Clientes
+        <span class="badge-nav" id="nb-clientes">0</span>
+      </a>
+      <a class="nav-item" data-page="orcamentos">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+        Orçamentos
+        <span class="badge-nav amber" id="nb-orcamentos">0</span>
+      </a>
+      <a class="nav-item" data-page="obras">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
+        Obras
+        <span class="badge-nav blue" id="nb-obras">0</span>
+      </a>
+      <span class="nav-label" style="margin-top:12px">Operações</span>
+      <a class="nav-item" data-page="empregados">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        Empregados
+      </a>
+      <a class="nav-item" data-page="materiais">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>
+        Materiais & Stock
+        <span class="badge-nav red" id="nb-stock">0</span>
+      </a>
+      <a class="nav-item" data-page="fornecedores">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="1" y="3" width="15" height="13" rx="1"/><path d="M16 8h4l3 3v5h-7V8z"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
+        Fornecedores
+      </a>
+      <span class="nav-label" style="margin-top:12px">Financeiro</span>
+      <a class="nav-item" data-page="faturas">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+        Faturas
+        <span class="badge-nav red" id="nb-faturas">0</span>
+      </a>
+    </nav>
+    <div class="sidebar-footer">
+      <div class="avatar">DT</div>
+      <div>
+        <div style="font-size:13px;font-weight:500">Dept. Técnico</div>
+        <div style="font-size:11px;color:var(--t3)">Administrador</div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- MAIN -->
+  <main class="main" id="main">
+    <header class="topbar">
+      <div style="display:flex;align-items:center;gap:10px">
+        <button class="menu-btn" onclick="toggleSidebar()">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+        <h1 class="page-title" id="page-title">Dashboard</h1>
+      </div>
+      <button class="btn-primary" id="btn-novo" onclick="abrirModal()">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" width="13" height="13"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+        Novo
+      </button>
+    </header>
+
+    <div class="content">
+
+      <!-- DASHBOARD -->
+      <section id="page-dashboard" class="page active">
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-icon blue"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/></svg></div>
+            <div><div class="stat-label">Obras em Curso</div><div class="stat-val" id="s-obras">0</div></div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon amber"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16h12a2 2 0 0 0 2-2V8z"/></svg></div>
+            <div><div class="stat-label">Orç. Pendentes</div><div class="stat-val" id="s-orc">0</div></div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon green"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg></div>
+            <div><div class="stat-label">Clientes Ativos</div><div class="stat-val" id="s-cli">0</div></div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon red"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></div>
+            <div><div class="stat-label">Faturas Atraso</div><div class="stat-val" id="s-fat">0</div></div>
+          </div>
+        </div>
+        <div class="dash-grid">
+          <div class="card">
+            <div class="card-header"><h3>Obras Recentes</h3></div>
+            <table class="table">
+              <thead><tr><th>Nº Obra</th><th>Cliente</th><th>Estado</th><th>Progresso</th></tr></thead>
+              <tbody id="dash-obras"><tr><td colspan="4" class="empty">Sem obras</td></tr></tbody>
+            </table>
+          </div>
+          <div class="card">
+            <div class="card-header"><h3>⚠ Alertas Stock</h3></div>
+            <div id="dash-alertas" style="padding:8px 0">
+              <div class="empty" style="padding:24px;text-align:center;color:var(--t3)">Sem alertas</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- CLIENTES -->
+      <section id="page-clientes" class="page">
+        <div class="toolbar">
+          <div class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg><input type="text" placeholder="Nome ou NIF..." id="q-clientes" oninput="render('clientes')"></div>
+          <label class="toggle"><input type="checkbox" id="inativos" onchange="render('clientes')"> Mostrar inativos</label>
+        </div>
+        <div class="card">
+          <table class="table">
+            <thead><tr><th>Nº</th><th>Nome</th><th>NIF</th><th>Telefone</th><th>Email</th><th>Estado</th><th>Ações</th></tr></thead>
+            <tbody id="tb-clientes"><tr><td colspan="7" class="empty">Sem registos</td></tr></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- ORÇAMENTOS -->
+      <section id="page-orcamentos" class="page">
+        <div class="toolbar">
+          <div class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg><input type="text" placeholder="Pesquisar..." id="q-orcamentos" oninput="render('orcamentos')"></div>
+          <select class="sel" id="f-orc" onchange="render('orcamentos')"><option value="">Todos os estados</option><option>Pendente</option><option>Aprovado</option><option>Recusado</option><option>Expirado</option></select>
+        </div>
+        <div class="card">
+          <table class="table">
+            <thead><tr><th>Código</th><th>Cliente</th><th>Custo Previsto</th><th>Validade</th><th>Estado</th><th>Versão</th><th>Ações</th></tr></thead>
+            <tbody id="tb-orcamentos"><tr><td colspan="7" class="empty">Sem registos</td></tr></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- OBRAS -->
+      <section id="page-obras" class="page">
+        <div class="toolbar">
+          <div class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg><input type="text" placeholder="Pesquisar..." id="q-obras" oninput="render('obras')"></div>
+          <select class="sel" id="f-obra" onchange="render('obras')"><option value="">Todos os estados</option><option>Em Curso</option><option>Suspensa</option><option>Concluida</option><option>Cancelada</option></select>
+        </div>
+        <div class="card">
+          <table class="table">
+            <thead><tr><th>Nº Obra</th><th>Cliente</th><th>Encarregado</th><th>Início</th><th>Estado</th><th>Progresso</th><th>Ações</th></tr></thead>
+            <tbody id="tb-obras"><tr><td colspan="7" class="empty">Sem registos</td></tr></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- EMPREGADOS -->
+      <section id="page-empregados" class="page">
+        <div class="toolbar">
+          <div class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg><input type="text" placeholder="Pesquisar..." id="q-empregados" oninput="render('empregados')"></div>
+        </div>
+        <div class="card">
+          <table class="table">
+            <thead><tr><th>Nome</th><th>Cargo</th><th>Custo/Hora</th><th>Estado</th><th>Ações</th></tr></thead>
+            <tbody id="tb-empregados"><tr><td colspan="5" class="empty">Sem registos</td></tr></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- MATERIAIS -->
+      <section id="page-materiais" class="page">
+        <div class="toolbar">
+          <div class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg><input type="text" placeholder="Pesquisar..." id="q-materiais" oninput="render('materiais')"></div>
+          <label class="toggle"><input type="checkbox" id="so-alertas" onchange="render('materiais')"> Só alertas</label>
+        </div>
+        <div class="card">
+          <table class="table">
+            <thead><tr><th>Código</th><th>Descrição</th><th>Unidade</th><th>Stock Atual</th><th>Stock Mín.</th><th>Estado</th><th>Ações</th></tr></thead>
+            <tbody id="tb-materiais"><tr><td colspan="7" class="empty">Sem registos</td></tr></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- FORNECEDORES -->
+      <section id="page-fornecedores" class="page">
+        <div class="toolbar">
+          <div class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg><input type="text" placeholder="Pesquisar..." id="q-fornecedores" oninput="render('fornecedores')"></div>
+        </div>
+        <div class="card">
+          <table class="table">
+            <thead><tr><th>Nome</th><th>NIF</th><th>Contacto</th><th>Email</th><th>Estado</th><th>Ações</th></tr></thead>
+            <tbody id="tb-fornecedores"><tr><td colspan="6" class="empty">Sem registos</td></tr></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- FATURAS -->
+      <section id="page-faturas" class="page">
+        <div class="toolbar">
+          <div class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg><input type="text" placeholder="Pesquisar..." id="q-faturas" oninput="render('faturas')"></div>
+          <select class="sel" id="f-fat" onchange="render('faturas')"><option value="">Todos os estados</option><option>Por Pagar</option><option>Paga</option><option>Parcialmente Paga</option><option>Em Atraso</option></select>
+        </div>
+        <div class="card">
+          <table class="table">
+            <thead><tr><th>Nº Fatura</th><th>Obra</th><th>Cliente</th><th>Valor</th><th>Vencimento</th><th>Estado</th><th>Ações</th></tr></thead>
+            <tbody id="tb-faturas"><tr><td colspan="7" class="empty">Sem registos</td></tr></tbody>
+          </table>
+        </div>
+      </section>
+
+    </div>
+  </main>
+</div>
+
+<!-- MODAL -->
+<div class="overlay" id="overlay" onclick="fecharModal(event)">
+  <div class="modal" id="modal">
+    <div class="modal-head">
+      <h2 id="modal-titulo">Novo</h2>
+      <button class="close-btn" onclick="fecharModal()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
+    </div>
+    <div class="modal-body" id="modal-body"></div>
+    <div class="modal-foot">
+      <button class="btn-ghost" onclick="fecharModal()">Cancelar</button>
+      <button class="btn-primary" id="btn-guardar" onclick="guardar()">Guardar</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+<script src="app.js"></script>
+</body>
+</html>
